@@ -1,0 +1,47 @@
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.brand {
+  font-size: 1.4rem;
+  margin: 0 0 1rem;
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sidebar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+.sidebar a:hover {
+  background: #1e293b;
+}
+.sidebar a.active {
+  background: #4f46e5;
+  color: #fff;
+}
+.learn-link {
+  margin-top: 0.5rem;
+}
+.hint {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.content {
+  padding: 1.5rem 2rem;
+  background: #f8fafc;
+}
