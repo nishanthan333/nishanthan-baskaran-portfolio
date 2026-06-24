@@ -1,0 +1,22 @@
+<h2>{{ config.appName }} Dashboard</h2>
+<!-- BUG-04 [change-detection]: headerNote is mutated in ngAfterViewInit, after
+     this binding has already been checked -> ExpressionChangedAfterItHasBeenChecked
+     in dev mode. Open the console to see it. -->
+<p class="muted">{{ headerNote }}</p>
+
+<div class="stat-grid">
+  <div class="card">
+    <p class="muted">Total projects</p>
+    <strong class="stat-value">{{ stats().total }}</strong>
+  </div>
+  <div class="card">
+    <p class="muted">Active</p>
+    <strong class="stat-value">{{ stats().active }}</strong>
+  </div>
+  <div class="card">
+    <p class="muted">Archived</p>
+    <strong class="stat-value">{{ stats().archived }}</strong>
+  </div>
+</div>
+
+<p class="muted tip">Tip: add a project on the Projects page, then come back here.</p>

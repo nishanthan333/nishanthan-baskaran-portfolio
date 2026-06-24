@@ -9,58 +9,8 @@ import { TaskPriority, TaskStatus } from '../../core/models';
 @Component({
   selector: 'app-task-form',
   imports: [ReactiveFormsModule],
-  template: `
-    <h2>{{ editing() ? 'Edit task' : 'New task' }}</h2>
-
-    <form class="card" style="max-width:520px" [formGroup]="form" (ngSubmit)="save()">
-      <div class="field">
-        <label>Title</label>
-        <input formControlName="title" />
-        @if (form.controls.title.pending) { <small class="muted">checking…</small> }
-        @if (form.controls.title.hasError('taken')) { <small class="error">Name already in use</small> }
-      </div>
-
-      <div class="row">
-        <div class="field" style="flex:1">
-          <label>Status</label>
-          <select formControlName="status">
-            <option value="todo">To do</option>
-            <option value="in-progress">In progress</option>
-            <option value="done">Done</option>
-          </select>
-        </div>
-        <div class="field" style="flex:1">
-          <label>Priority</label>
-          <select formControlName="priority">
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="field" style="flex:1">
-          <label>Start date</label>
-          <input type="date" formControlName="startDate" />
-        </div>
-        <div class="field" style="flex:1">
-          <label>Due date</label>
-          <input type="date" formControlName="dueDate" />
-        </div>
-      </div>
-      @if (form.hasError('dateRange')) {
-        <p class="error">Due date must be on or after the start date.</p>
-      }
-
-      <div class="field">
-        <label>Estimate (hours)</label>
-        <input type="number" formControlName="estimateHours" />
-      </div>
-
-      <button class="primary" type="submit" [disabled]="form.invalid">Save</button>
-    </form>
-  `,
+  templateUrl: './task-form.html',
+  styleUrl: './task-form.scss',
 })
 export class TaskForm implements OnInit, CanComponentDeactivate {
   private route = inject(ActivatedRoute);

@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="row between">
+    <h3 class="scenario-title">OnPush list update</h3>
+    <button (click)="fixed.set(!fixed())">{{ fixed() ? '↩ Show broken' : '✓ Show fix' }}</button>
+  </div>
+  <p class="muted">Mode: <strong>{{ fixed() ? 'new array (fixed)' : 'push() mutation (broken)' }}</strong>.
+    Click “Add item” a few times and watch the child.</p>
+  <button class="primary" (click)="add()">Add item</button>
+  <p class="muted">Parent count (always current): {{ items().length }}</p>
+  <app-onpush-child [items]="items()" />
+</div>
+
+<div class="card explain">
+  <h4>Why it breaks</h4>
+  <p>Mutating the array with <code>push()</code> keeps the same reference. An OnPush child
+    compares input references and sees no change, so its view goes stale while the data is right.</p>
+  <h4>The fix</h4>
+  <p>Produce a <em>new</em> array (<code>[...items, next]</code>). The reference changes, OnPush
+    detects it, and the child re-renders. (Signals follow the same reference-equality rule.)</p>
+</div>

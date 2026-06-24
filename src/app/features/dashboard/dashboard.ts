@@ -5,32 +5,8 @@ import { APP_CONFIG } from '../../core/app-config.token';
 
 @Component({
   selector: 'app-dashboard',
-  template: `
-    <h2>{{ config.appName }} Dashboard</h2>
-    <!-- BUG-04 [change-detection]: headerNote is mutated in ngAfterViewInit, after
-         this binding has already been checked -> ExpressionChangedAfterItHasBeenChecked
-         in dev mode. Open the console to see it. -->
-    <p class="muted">{{ headerNote }}</p>
-
-    <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="card">
-        <p class="muted">Total projects</p>
-        <strong style="font-size:2rem">{{ stats().total }}</strong>
-      </div>
-      <div class="card">
-        <p class="muted">Active</p>
-        <strong style="font-size:2rem">{{ stats().active }}</strong>
-      </div>
-      <div class="card">
-        <p class="muted">Archived</p>
-        <strong style="font-size:2rem">{{ stats().archived }}</strong>
-      </div>
-    </div>
-
-    <p class="muted" style="margin-top:1rem">
-      Tip: add a project on the Projects page, then come back here.
-    </p>
-  `,
+  templateUrl: './dashboard.html',
+  styleUrl: './dashboard.scss',
 })
 export class Dashboard implements OnInit, AfterViewInit {
   private svc = inject(ProjectService);

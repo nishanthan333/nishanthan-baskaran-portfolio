@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.learn-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.learn-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: fit-content;
+
+  a {
+    text-decoration: none;
+    color: #334155;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+
+    &.active {
+      background: #eef2ff;
+      color: #4f46e5;
+      font-weight: 600;
+    }
+  }
+}

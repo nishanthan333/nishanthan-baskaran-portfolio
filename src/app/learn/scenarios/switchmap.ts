@@ -7,29 +7,8 @@ import { ProjectService } from '../../core/project.service';
 @Component({
   selector: 'app-scenario-switchmap',
   imports: [ReactiveFormsModule],
-  template: `
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <h3 style="margin:0">Typeahead search</h3>
-        <button (click)="toggle()">{{ fixed() ? '↩ Show broken' : '✓ Show fix' }}</button>
-      </div>
-      <p class="muted">Mode: <strong>{{ fixed() ? 'switchMap (fixed)' : 'mergeMap (broken)' }}</strong>.
-        Type a full word quickly (e.g. “data”). The mock makes shorter queries resolve <em>slower</em>.</p>
-      <input [formControl]="search" placeholder="Search…" style="max-width:280px" />
-      <ul>
-        @for (p of results(); track p.id) { <li>{{ p.name }}</li> }
-      </ul>
-    </div>
-
-    <div class="card" style="margin-top:1rem">
-      <h4>Why it breaks</h4>
-      <p><code>mergeMap</code> keeps every in-flight request alive. Because earlier (shorter)
-        queries resolve later here, a stale response can land last and overwrite the correct one.</p>
-      <h4>The fix</h4>
-      <p><code>switchMap</code> cancels the previous inner request whenever a new value arrives,
-        so only the latest query’s result is ever shown — the right operator for typeahead/search.</p>
-    </div>
-  `,
+  templateUrl: './switchmap.html',
+  styleUrl: './switchmap.scss',
 })
 export class SwitchMapScenario implements OnInit, OnDestroy {
   private svc = inject(ProjectService);

@@ -8,26 +8,8 @@ import { Task } from '../../core/models';
   selector: 'app-task-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
-  template: `
-    <table>
-      <thead>
-        <tr><th>Task</th><th>Status</th><th>Priority</th><th>Due</th><th></th></tr>
-      </thead>
-      <tbody>
-        @for (t of tasks; track t.id) {
-          <tr>
-            <td>{{ t.title }}</td>
-            <td><span class="badge">{{ t.status }}</span></td>
-            <td>{{ t.priority }}</td>
-            <td>{{ t.dueDate }}</td>
-            <td><a [routerLink]="['/tasks', t.id, 'edit']">Edit</a></td>
-          </tr>
-        } @empty {
-          <tr><td colspan="5" class="muted">No tasks.</td></tr>
-        }
-      </tbody>
-    </table>
-  `,
+  templateUrl: './task-list.html',
+  styleUrl: './task-list.scss',
 })
 export class TaskList {
   @Input() tasks: Task[] = [];

@@ -1,0 +1,15 @@
+<h2>📚 Learn — live before/after</h2>
+<p class="muted">Each page runs the broken behaviour. Hit “Show fix” to swap in the corrected version live.</p>
+<div class="learn-layout">
+  <nav class="learn-nav card">
+    <a routerLink="switchmap" routerLinkActive="active">switchMap vs mergeMap</a>
+    <a routerLink="onpush" routerLinkActive="active">OnPush + mutation</a>
+    <a routerLink="effect-loop" routerLinkActive="active">effect() write loop</a>
+    <a routerLink="trackby" routerLinkActive="active">&#64;for track identity</a>
+    <a routerLink="unsubscribe" routerLinkActive="active">Subscription leak</a>
+    <a routerLink="signal-mutate" routerLinkActive="active">Signal in-place mutate</a>
+  </nav>
+  <section class="learn-body">
+    <router-outlet />
+  </section>
+</div>

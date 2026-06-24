@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.stat-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-value {
+  font-size: 2rem;
+}
+
+.tip {
+  margin-top: 1rem;
+}

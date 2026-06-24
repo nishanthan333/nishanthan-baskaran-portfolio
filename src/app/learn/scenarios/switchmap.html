@@ -1,0 +1,21 @@
+<div class="card">
+  <div class="row between">
+    <h3 class="scenario-title">Typeahead search</h3>
+    <button (click)="toggle()">{{ fixed() ? '↩ Show broken' : '✓ Show fix' }}</button>
+  </div>
+  <p class="muted">Mode: <strong>{{ fixed() ? 'switchMap (fixed)' : 'mergeMap (broken)' }}</strong>.
+    Type a full word quickly (e.g. “data”). The mock makes shorter queries resolve <em>slower</em>.</p>
+  <input class="input-md" [formControl]="search" placeholder="Search…" />
+  <ul>
+    @for (p of results(); track p.id) { <li>{{ p.name }}</li> }
+  </ul>
+</div>
+
+<div class="card explain">
+  <h4>Why it breaks</h4>
+  <p><code>mergeMap</code> keeps every in-flight request alive. Because earlier (shorter)
+    queries resolve later here, a stale response can land last and overwrite the correct one.</p>
+  <h4>The fix</h4>
+  <p><code>switchMap</code> cancels the previous inner request whenever a new value arrives,
+    so only the latest query’s result is ever shown — the right operator for typeahead/search.</p>
+</div>

@@ -1,0 +1,146 @@
+// Global stylesheet — design tokens + shared element/utility styles.
+// Component-specific styles live in each component's own .scss.
+
+// Design tokens
+$color-ink: #0f172a;
+$color-muted: #64748b;
+$color-error: #dc2626;
+$color-primary: #4f46e5;
+$color-border: #e2e8f0;
+$color-border-strong: #cbd5e1;
+$radius: 6px;
+$radius-lg: 10px;
+
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: $color-ink;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+a {
+  color: $color-primary;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid $color-border-strong;
+  background: #fff;
+  border-radius: $radius;
+  cursor: pointer;
+
+  &.primary {
+    background: $color-primary;
+    color: #fff;
+    border-color: $color-primary;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius;
+  width: 100%;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 1rem 1.25rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+
+  // shared modifier used by the /learn scenario headers
+  &.between {
+    justify-content: space-between;
+  }
+}
+
+.muted {
+  color: $color-muted;
+}
+
+.error {
+  color: $color-error;
+}
+
+.field {
+  margin-bottom: 0.85rem;
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: $color-border;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid $color-border;
+}
+
+// Shared helpers for the /learn scenarios
+.scenario-title {
+  margin: 0;
+}
+
+.explain {
+  margin-top: 1rem;
+}
+
+.input-md {
+  max-width: 280px;
+}
+
+.log-output {
+  background: #0f172a;
+  color: #bbf7d0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  max-height: 180px;
+  overflow: auto;
+}

@@ -8,23 +8,8 @@ import { TaskList } from './task-list';
 @Component({
   selector: 'app-project-detail',
   imports: [TaskList, RouterLink],
-  template: `
-    <a routerLink="/projects" class="muted">← All projects</a>
-    <h2>{{ project()?.name ?? 'Project' }}</h2>
-    <p class="muted">{{ project()?.description }}</p>
-
-    @if (tasksError()) {
-      <p class="error">{{ tasksError() }}</p>
-    }
-
-    <div class="row" style="margin:1rem 0">
-      <a class="primary" style="text-decoration:none" [routerLink]="['/projects', project()?.id, 'tasks', 'new']">+ New task</a>
-      <button (click)="markAllDone()">Mark all done</button>
-      <span class="muted">Live tick: {{ tick() }}</span>
-    </div>
-
-    <app-task-list [tasks]="tasks()" />
-  `,
+  templateUrl: './project-detail.html',
+  styleUrl: './project-detail.scss',
 })
 export class ProjectDetail implements OnInit {
   private route = inject(ActivatedRoute);

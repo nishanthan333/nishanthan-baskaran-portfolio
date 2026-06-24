@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.search-row {
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  max-width: 280px;
+}
+
+.project-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.project-card {
+  text-decoration: none;
+  color: inherit;
+
+  &__name {
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  &__desc {
+    margin: 0;
+  }
+}
+
+.badge--solid {
+  color: #fff;
+}
+
+.add-card {
+  margin-top: 1.5rem;
+  max-width: 420px;
+}

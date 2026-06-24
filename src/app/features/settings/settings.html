@@ -1,0 +1,16 @@
+<h2>Settings</h2>
+<div class="card settings-card">
+  <div class="field">
+    <label>Display name</label>
+    <input [value]="settings.displayName()" (input)="settings.displayName.set($any($event.target).value)" />
+  </div>
+  <label class="row">
+    <input type="checkbox" class="checkbox" [checked]="settings.compact()"
+           (change)="settings.compact.set($any($event.target).checked)" />
+    Compact mode
+  </label>
+  <p class="muted current-name">
+    Current name seen by the app: <strong>{{ settings.displayName() }}</strong>.
+    Change it, visit the Dashboard, then come back.
+  </p>
+</div>

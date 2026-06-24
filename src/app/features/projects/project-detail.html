@@ -1,0 +1,15 @@
+<a routerLink="/projects" class="muted">← All projects</a>
+<h2>{{ project()?.name ?? 'Project' }}</h2>
+<p class="muted">{{ project()?.description }}</p>
+
+@if (tasksError()) {
+  <p class="error">{{ tasksError() }}</p>
+}
+
+<div class="row toolbar">
+  <a class="primary new-task-link" [routerLink]="['/projects', project()?.id, 'tasks', 'new']">+ New task</a>
+  <button (click)="markAllDone()">Mark all done</button>
+  <span class="muted">Live tick: {{ tick() }}</span>
+</div>
+
+<app-task-list [tasks]="tasks()" />

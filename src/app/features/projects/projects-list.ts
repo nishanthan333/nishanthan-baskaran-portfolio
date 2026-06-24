@@ -9,46 +9,8 @@ import { ProjectService } from '../../core/project.service';
 @Component({
   selector: 'app-projects-list',
   imports: [ReactiveFormsModule, RouterLink],
-  template: `
-    <h2>Projects</h2>
-
-    <div class="row" style="margin-bottom:1rem">
-      <input [formControl]="search" placeholder="Search projects…" style="max-width:280px" />
-      @if (svc.loading()) { <span class="muted">Loading…</span> }
-    </div>
-
-    @if (svc.error()) { <p class="error">{{ svc.error() }}</p> }
-
-    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-      <!-- BUG-06 [perf]: tracking by $index instead of project identity. When the
-           list reorders/filters, Angular reuses DOM nodes by position, causing
-           wrong content reuse and lost element state. -->
-      @for (p of displayed(); track $index) {
-        <a class="card" [routerLink]="['/projects', p.id]" style="text-decoration:none; color:inherit">
-          <span class="badge" [style.background]="p.color" style="color:#fff">{{ heavyLabel(p) }}</span>
-          <h3 style="margin:0.5rem 0 0.25rem">{{ p.name }}</h3>
-          <p class="muted" style="margin:0">{{ p.description }}</p>
-        </a>
-      } @empty {
-        <p class="muted">No projects match.</p>
-      }
-    </div>
-
-    <div class="card" style="margin-top:1.5rem; max-width:420px">
-      <h3>Add a project</h3>
-      <form [formGroup]="form" (ngSubmit)="add()">
-        <div class="field">
-          <label>Name</label>
-          <input formControlName="name" />
-        </div>
-        <div class="field">
-          <label>Description</label>
-          <input formControlName="description" />
-        </div>
-        <button class="primary" type="submit" [disabled]="form.invalid">Add project</button>
-      </form>
-    </div>
-  `,
+  templateUrl: './projects-list.html',
+  styleUrl: './projects-list.scss',
 })
 export class ProjectsList implements OnInit {
   readonly svc = inject(ProjectService);

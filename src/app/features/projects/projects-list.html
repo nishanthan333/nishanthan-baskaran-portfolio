@@ -1,0 +1,38 @@
+<h2>Projects</h2>
+
+<div class="row search-row">
+  <input class="search-input" [formControl]="search" placeholder="Search projects…" />
+  @if (svc.loading()) { <span class="muted">Loading…</span> }
+</div>
+
+@if (svc.error()) { <p class="error">{{ svc.error() }}</p> }
+
+<div class="project-grid">
+  <!-- BUG-06 [perf]: tracking by $index instead of project identity. When the
+       list reorders/filters, Angular reuses DOM nodes by position, causing
+       wrong content reuse and lost element state. -->
+  @for (p of displayed(); track $index) {
+    <a class="card project-card" [routerLink]="['/projects', p.id]">
+      <span class="badge badge--solid" [style.background]="p.color">{{ heavyLabel(p) }}</span>
+      <h3 class="project-card__name">{{ p.name }}</h3>
+      <p class="muted project-card__desc">{{ p.description }}</p>
+    </a>
+  } @empty {
+    <p class="muted">No projects match.</p>
+  }
+</div>
+
+<div class="card add-card">
+  <h3>Add a project</h3>
+  <form [formGroup]="form" (ngSubmit)="add()">
+    <div class="field">
+      <label>Name</label>
+      <input formControlName="name" />
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <input formControlName="description" />
+    </div>
+    <button class="primary" type="submit" [disabled]="form.invalid">Add project</button>
+  </form>
+</div>
